@@ -99,8 +99,76 @@ energy %>% names
 energy %>% head
 energy %>% tail
 energy %>% pull(Technology) %>% unique %>% sort
+energy %>% pull(`Country/area`) %>% unique
 ```
 
+### Filtering code now
+Here is a new section where I talk about what I'm doing.  
+
+```{r}
+# filter data
+fenergy <- 
+  energy %>% 
+  filter(`Country/area` == 'United States of America (the)')
+```
+
+```{r}
+library(ggplot2)
+library(plotly)
+p <- ggplot(fenergy,
+       aes(x=Year,
+           y=as.numeric(`Electricity statistics`),
+           fill=Technology)) + 
+  geom_area() 
+
+ggplotly(p)
+```
+
+### Levelized cost of energy
+
+
+From 
+https://ourworldindata.org/grapher/levelized-cost-of-energy
+
+```{r}
+url <- 'https://raw.githubusercontent.com/ericmkeen/sewanee_esus/master/02_energy_sector/levelized-cost-of-energy.csv'
+econ <- read_csv(url)
+```
+
+```{r}
+econ %>% head
+econ %>% tail
+
+econsumm <- 
+  econ %>% 
+  group_by(year, source) %>% 
+  summarize(cost = mean(cost, na.rm=TRUE))
+
+ggplot(econ,
+       aes(x=year,
+           y=cost,
+           color=source)) + 
+  geom_point(alpha=.5) + 
+  geom_hline(yintercept = .05, lty=2, size=1, alpha=.3) + 
+  geom_hline(yintercept = .18, lty=2, size=1, alpha=.3) + 
+  annotate('text', x=1985, y=.2, label='Price range of fossil fuels', alpha=.4, size=3)
+```
+
+```{r}
+# Turn this into a basic guide (clean up echo stuff)
+# Push it and stabilize it
+
+# Start a new repo for data story 1
+# Bring in datasets & knit
+# Push back
+
+# Setup Github pages
+
+# Practice updating it
+```
+
+
+## Bringing in some more datasets
 
 
 
